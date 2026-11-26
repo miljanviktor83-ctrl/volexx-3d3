@@ -1,0 +1,86 @@
+VOLEX 3D — GOOGLE SITES + REAL ACCOUNT/PAYMENT STARTER
+=======================================================
+
+IMPORTANT
+---------
+This is a starter project, not a live store yet. The page design, product filters,
+cart UI and account form are included. Sign-up becomes real after Supabase is
+configured. Real card/PayPal checkout is NOT enabled until a parent/guardian
+sets up merchant accounts, deploys and tests secure server functions, and the
+payment webhook/order verification is completed.
+
+A) HOW IT APPEARS INSIDE GOOGLE SITES
+-------------------------------------
+Google Sites cannot run a whole website folder directly. Host this app first,
+then embed its public HTTPS URL.
+
+1. Extract VOLEX3D_GoogleSites_Starter.zip on your computer.
+2. The website file is public/index.html.
+3. Deploy the public folder to a static host that supports HTTPS (for example
+   Netlify or Cloudflare Pages). A parent/guardian should help create/manage
+   the hosting account and domain.
+4. After deploy, copy the public website URL, e.g. https://your-volex-site.example
+5. Open Google Sites and edit your site.
+6. Choose Insert > Embed > By URL.
+7. Paste the hosted HTTPS URL, click Insert.
+8. Resize the embed frame to fit the page, then Publish Google Sites.
+
+The hosted URL is still the actual app; Google Sites displays it inside an embed.
+If the host blocks iframe embedding, choose a host/configuration that permits
+embedding, or use a normal link button in Google Sites instead.
+
+B) REAL SIGN-UP / LOGIN WITH SUPABASE
+-------------------------------------
+1. With a parent/guardian, create a Supabase project at https://supabase.com.
+2. In Supabase, open Project Settings > API. Copy Project URL and anon/public key.
+   The anon key is intended for browser use when Row Level Security is enabled.
+   NEVER copy the service_role key into index.html.
+3. Open public/index.html in a text editor (Notepad is fine).
+4. Find:
+   const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+   const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+5. Replace those placeholders with your Project URL and anon/public key.
+6. In Supabase > SQL Editor, run the whole file supabase/schema.sql.
+7. In Supabase > Authentication > URL Configuration, add your hosted site URL
+   to Site URL and Redirect URLs.
+8. In Authentication > Providers, enable Email. Configure email confirmation.
+9. Redeploy the changed public folder to your host.
+
+C) PAYMENTS — DO NOT TURN LIVE UNTIL VERIFIED
+---------------------------------------------
+Card payments: Stripe Checkout is scaffolded in
+supabase/functions/stripe-checkout/index.ts.
+PayPal: create/capture starter functions are in the matching folders.
+
+A parent/guardian must own and manage any Stripe/PayPal merchant account and
+complete provider identity, age, business and country eligibility checks.
+Do not enter card details into this site or store card data yourself.
+
+Before real payments, a developer/guardian must:
+- deploy the Supabase Edge Functions;
+- set Stripe/PayPal secrets as server-side function secrets only;
+- create and verify Stripe webhook handling for checkout.session.completed;
+- verify PayPal capture status, amount and currency on the server;
+- create the order and order_items records only after verified payment;
+- deliver downloads only after a verified paid order;
+- test end-to-end in Stripe test mode and PayPal sandbox before enabling live mode.
+
+The included checkout button intentionally stays disabled/not-live until this work
+is completed. The starter does not falsely claim that a payment has succeeded.
+
+D) PRODUCT IMAGES
+-----------------
+The sample products use remote image URLs as visual placeholders. Replace them
+with images you own or are licensed to use. Do not sell models/images unless you
+have the rights to distribute them.
+
+FILES
+-----
+public/index.html                      Website to host and embed
+supabase/schema.sql                    Database tables and security policies
+supabase/functions/stripe-checkout/    Secure Stripe Checkout starter
+supabase/functions/paypal-create-order/ PayPal order creation starter
+supabase/functions/paypal-capture-order/ PayPal capture starter
+
+This starter does not yet implement product file storage/download permissions,
+a production payment webhook, full order persistence, refunds or tax handling.
